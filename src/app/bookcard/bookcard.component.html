@@ -1,13 +1,12 @@
-<!-- Add a container for the grid -->
 <div class="book-grid">
-  <!-- Repeat this structure for each book; assumed to be part of an *ngFor loop or similar -->
-  <main (click)="handleOnClick()">
-    <img [src]="book?.imglink" alt="">
+  <button type="button" class="book-card" (click)="handleOnClick()"
+          [attr.aria-label]="'Add ' + (book?.title ?? 'this book') + ' to favourites'">
+    <img *ngIf="book?.imglink" [src]="book?.imglink" [alt]="'Cover of ' + book?.title">
     <div>
       <p>{{book?.title}}</p>
       <p>{{book?.author}}</p>
       <p>{{book?.publisher}}</p>
       <p>{{book?.publishdate}}</p>
     </div>
-  </main>
+  </button>
 </div>
