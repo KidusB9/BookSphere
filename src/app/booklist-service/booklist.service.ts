@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject, Observable, filter, map, of, switchMap } from 'rxjs';
+import { BehaviorSubject, catchError, debounceTime, distinctUntilChanged, map, of, switchMap } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 import { Book } from '../interfaces/book.interface';
 import { Response, Item } from '../interfaces/response.interface';
@@ -14,11 +14,14 @@ export class BooklistService {
 
   constructor(private http: HttpClient) {
     this.searchString.pipe(
+      map(searchString => searchString.trim()),
+      debounceTime(300),
+      distinctUntilChanged(),
       switchMap(searchString => {
         if (searchString !== "") {
           return this.fetchBooks(searchString);
         } else {
-          return new Observable<Book[]>();
+          return of([] as Book[]);
         }
       })
     ).subscribe((books: Book[]) => {
@@ -37,9 +40,9 @@ export class BooklistService {
   private fetchBooks(searchString: string) {
     const url = this.baseUrl + encodeURIComponent(searchString);
     return this.http.get<Response>(url).pipe(
-      switchMap(({ totalItems, items }: Response) => {
-        if (totalItems === 0) return of([]);
-        const books = items.map(({ volumeInfo }: Item) => {
+      map(({ totalItems, items }: Response) => {
+        if (totalItems === 0 || !items) return [];
+        return items.map(({ volumeInfo }: Item) => {
           const newBook: Book = {
             title: volumeInfo.title,
             author: volumeInfo.authors?.join(", "),
@@ -50,8 +53,9 @@ export class BooklistService {
           }
           return newBook;
         });
-        return of(books);
-      })
+      }),
+      // A failed request shows no results; it must not end the search stream
+      catchError(() => of([] as Book[]))
     );
   }
 }
