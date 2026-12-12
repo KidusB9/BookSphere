@@ -2,7 +2,7 @@
 
 This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 17.1.3.
 
-![Screenshot](https://github.com/Kidus-berhanu/BookSphere/blob/master/Screenshot%202024-02-17%20191010.png)
+![Screenshot](Screenshot%202024-02-17%20191010.png)
 
 
 ## Development server
