@@ -1,12 +1,8 @@
-
-
 <div class="wishlistlist" *ngIf="showWishlist">
     <p>FavBookslist</p>
     <div class="line" *ngFor="let item of wishlist">
-        <p class="cancle" (click)="handleDelete(item)"> X </p>
-    <p>
-        {{item}}
-    </p>
+        <button type="button" class="cancle" (click)="handleDelete(item)"
+                [attr.aria-label]="'Remove ' + item + ' from favourites'">X</button>
+        <p>{{item}}</p>
     </div>
-
 </div>
