@@ -14,7 +14,7 @@ No API key is needed. Favourites are not saved between visits.
 
 ## Run it locally
 
-You need Node.js 18.13 or later, or Node.js 20 (CI uses 20), as Angular 17 requires.
+You need Node.js 18 (18.13 or later) or Node.js 20, which Angular 17 supports. CI uses Node.js 20.
 
 ```bash
 npm ci
