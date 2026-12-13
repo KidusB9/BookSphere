@@ -10,14 +10,21 @@ describe('BooklistService', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({ imports: [HttpClientTestingModule] });
+  });
+
+  // The service starts its debounced search stream when created, so create it
+  // inside each fakeAsync test and let the initial empty search settle.
+  function setup() {
     service = TestBed.inject(BooklistService);
     http = TestBed.inject(HttpTestingController);
     service.getBookList().subscribe(books => latest = books);
-  });
+    tick(300);
+  }
 
   afterEach(() => http.verify());
 
   it('maps Google Books results to books', fakeAsync(() => {
+    setup();
     service.triggerSearch('dune');
     tick(300);
     const req = http.expectOne('https://www.googleapis.com/books/v1/volumes?q=dune');
@@ -38,6 +45,7 @@ describe('BooklistService', () => {
   }));
 
   it('waits for typing to pause and skips repeated terms', fakeAsync(() => {
+    setup();
     service.triggerSearch('du');
     tick(100);
     service.triggerSearch('dune');
@@ -49,6 +57,7 @@ describe('BooklistService', () => {
   }));
 
   it('clears results for an empty search without a request', fakeAsync(() => {
+    setup();
     service.triggerSearch('dune');
     tick(300);
     http.expectOne(() => true).flush({ totalItems: 1, items: [{ volumeInfo: { title: 'Dune' } }] });
@@ -58,6 +67,7 @@ describe('BooklistService', () => {
   }));
 
   it('shows no results after a failed request and keeps searching', fakeAsync(() => {
+    setup();
     service.triggerSearch('dune');
     tick(300);
     http.expectOne(() => true).flush('down', { status: 500, statusText: 'Server Error' });
