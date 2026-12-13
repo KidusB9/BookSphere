@@ -11,8 +11,8 @@ export class SearchInputComponent {
 
   constructor(private booklistService: BooklistService) { }
 
-  handleKeyup() {
-    this.booklistService.triggerSearch(this.searchTerm);
+  handleSearchChange(searchTerm: string) {
+    this.booklistService.triggerSearch(searchTerm);
   }
 
 }
