@@ -1,2 +1,2 @@
 <label for="searchbox">Book Name</label>
-<input id="searchbox" type="text" placeholder="Search for books by name..." (keyup)="handleKeyup()" [(ngModel)]="searchTerm" aria-label="Search for books">
+<input id="searchbox" type="search" placeholder="Search for books by name..." [(ngModel)]="searchTerm" (ngModelChange)="handleSearchChange($event)" aria-label="Search for books">
