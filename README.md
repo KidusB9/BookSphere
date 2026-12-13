@@ -1,31 +1,42 @@
 # BookSphere
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 17.1.3.
+BookSphere is a small Angular app for finding books. Type a title or author and it searches the [Google Books API](https://developers.google.com/books) as you type. Click a result to add it to your favourites list, and remove it from there with the X.
 
 ![Screenshot](Screenshot%202024-02-17%20191010.png)
 
+## How it works
 
-## Development server
+- **Search:** `BooklistService` waits for typing to pause (300 ms), skips repeated terms, and clears the results when the box is empty. A failed request shows no results without stopping later searches.
+- **Results:** each book card shows the cover, title, authors, publisher and publish date, and is a button you can reach with the keyboard.
+- **Favourites:** `WishlistService` keeps the list in memory for the session and never adds the same title twice.
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+No API key is needed. Favourites are not saved between visits.
 
+## Run it locally
 
-## Code scaffolding
+You need Node.js 20 or newer.
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+```bash
+npm ci
+npm start
+```
+
+Then open http://localhost:4200/. The page reloads when you change a source file.
 
 ## Build
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+```bash
+npm run build
+```
 
-## Running unit tests
+The build output goes to `dist/`.
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+## Tests
 
-## Running end-to-end tests
+```bash
+npm test -- --watch=false --browsers=ChromeHeadless
+```
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+The tests use Karma and Jasmine. GitHub Actions builds the app and runs them on every push to `master` and on every pull request.
 
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 17.1.3.
